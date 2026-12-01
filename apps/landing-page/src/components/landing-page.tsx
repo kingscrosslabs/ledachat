@@ -7,14 +7,15 @@ import { SiClaude, SiPerplexity } from "react-icons/si";
 import { CursorLogo } from "@adeli-chat/ui/brand/cursor-logo";
 import { FREE_LIVE_AUTOMATIONS, PRO_MONTHLY_DOLLARS } from "@adeli-chat/ui/billing/plans";
 import { Badge } from "@adeli-chat/ui/components/badge";
-import { ADELI_LINKS, APP_URL, CONTACT_EMAIL } from "@/lib/links";
+import { buttonVariants } from "@adeli-chat/ui/components/button";
+import { ADELI_LINKS, APP_URL, CONTACT_EMAIL, GITHUB_URL } from "@/lib/links";
 import { cn } from "@adeli-chat/ui/lib/utils";
 
 import { HeroPreview } from "./hero-preview";
 import { JsonLd } from "./json-ld";
-import { HOVER_BORDER, HOVER_UNDERLINE, JoinWaitlist, SiteFooter, SiteHeader, TITLE_UNDERLINE } from "./site-chrome";
+import { HOVER_BORDER, HOVER_UNDERLINE, SiteFooter, StartFree, SiteHeader, TITLE_UNDERLINE } from "./site-chrome";
 import { SamplePrompts } from "./sample-prompts";
-import { WaitlistJoinedNotice, WaitlistLinkOpener } from "./waitlist";
+import { WaitlistHashRedirect } from "./start-free";
 
 /** Free plan size, shown in the hero, Options and FAQ. One place to change it. */
 const FREE_AUTOMATIONS = FREE_LIVE_AUTOMATIONS;
@@ -29,8 +30,7 @@ export function LandingPage() {
     <div className="min-h-screen bg-background text-foreground">
       <JsonLd faqs={faqs} />
       <SiteHeader />
-      <WaitlistJoinedNotice />
-      <WaitlistLinkOpener />
+      <WaitlistHashRedirect />
       <main>
         <Hero />
         <OfficialStrip />
@@ -77,7 +77,7 @@ function Hero() {
             Comment-to-DM workflow, with an MCP. Free &amp; open source.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <JoinWaitlist />
+            <StartFree />
           </div>
         </div>
         <HeroPreview />
@@ -298,7 +298,7 @@ function Options() {
       price: "$0",
       period: "forever",
       points: [`${FREE_AUTOMATIONS} live automations`, "Access to all features", "MCP access for AI agents", "LedaChat branding in the last DM"],
-      action: <JoinWaitlist size="lg" className="w-full" />,
+      action: <StartFree size="lg" className="w-full" />,
       featured: true,
     },
     {
@@ -306,7 +306,7 @@ function Options() {
       price: `$${PRO_MONTHLY_DOLLARS}`,
       period: "per month",
       points: ["Everything in Free", "Unlimited automations", "Remove branding", "DM people who commented before you went live"],
-      action: <JoinWaitlist variant="outline" className="w-full" />,
+      action: <StartFree variant="outline" className="w-full" />,
       featured: false,
     },
     {
@@ -314,7 +314,11 @@ function Options() {
       price: "Free",
       period: "MIT license",
       points: ["Unlimited automations", "Deploy to Vercel in a few steps", <>Bring your <AdeliLink spot="options" /> API key. Adeli&apos;s free plan covers your own account</>],
-      action: <JoinWaitlist variant="outline" className="w-full" />,
+      action: (
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full")}>
+          Get the code <ArrowRight data-icon="inline-end" />
+        </a>
+      ),
       featured: false,
     },
   ];
@@ -438,8 +442,8 @@ function FinalCta() {
   return (
     <Section id="get-started" className="text-center">
       <h2 className={cn("text-2xl font-semibold tracking-tight md:text-3xl", TITLE_UNDERLINE)}>Your next comment could be a lead</h2>
-      <p className="mt-3 text-base text-foreground">Join the waitlist and be first in when we open. Free for {FREE_AUTOMATIONS} automations.</p>
-      <div className="mt-7 flex justify-center"><JoinWaitlist /></div>
+      <p className="mt-3 text-base text-foreground">Sign up in a minute with Google. Free for {FREE_AUTOMATIONS} automations.</p>
+      <div className="mt-7 flex justify-center"><StartFree /></div>
     </Section>
   );
 }

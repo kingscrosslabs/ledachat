@@ -6,7 +6,7 @@ import { DEFAULT_POST_CTA, type Frontmatter } from "@/lib/blog/frontmatter";
 import type { BlogPost } from "@/lib/blog/posts";
 import { formatDate } from "@/lib/blog/text";
 
-import { HOVER_BORDER, JoinWaitlist } from "./site-chrome";
+import { HOVER_BORDER, StartFree } from "./site-chrome";
 
 /** One card per post: the blog index and "More from the blog" share it, so a post looks the same wherever it's listed. */
 export function PostCards({ posts, showMeta = true }: { posts: readonly BlogPost[]; showMeta?: boolean }) {
@@ -42,7 +42,7 @@ export function PostCta({ cta, variant }: { cta?: Cta; variant: "inline" | "side
     <aside className={cn("rounded-xl border-2 border-highlight bg-card", variant === "inline" ? "my-10 p-6" : "p-4")}>
       <p className={cn("font-semibold tracking-tight", variant === "inline" ? "text-lg" : "text-sm")}>{title}</p>
       <p className={cn("mt-2 text-foreground", variant === "inline" ? "text-base" : "text-sm")}>{body}</p>
-      <JoinWaitlist size={variant === "inline" ? "lg" : "default"} className="mt-4" />
+      <StartFree size={variant === "inline" ? "lg" : "default"} className="mt-4" />
     </aside>
   );
 }

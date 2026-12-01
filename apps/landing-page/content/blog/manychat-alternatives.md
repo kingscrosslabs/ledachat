@@ -91,7 +91,7 @@ LedaChat is an open-source comment to DM app for Instagram, with an MCP built in
 
 **What it does:** keyword or any-comment triggers on one post, your next post or every post, plus story replies. Each automation can post a public reply with random variations, send a DM with a button, check that the person follows you, ask for their email, and send a final DM with up to three links. Each person gets the flow once.
 
-**The limits:** Instagram only for now, and comment to DM and story replies, not a full chatbot builder. The hosted version is opening soon, so you join a waitlist first. Self-hosting works today.
+**The limits:** Instagram only for now, and comment to DM and story replies, not a full chatbot builder. You can sign up for the hosted version free, or self-host it.
 
 ## 2. LinkDM: best for low volume on a budget
 
