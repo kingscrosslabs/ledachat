@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
+import { APP_URL } from "./src/lib/links";
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
-    // The waitlist link to share: the homepage with the Tally popup open (components/waitlist.tsx).
-    // Temporary, so it can point at sign-up later. Query strings (UTMs) carry over.
-    return [{ source: "/waitlist", destination: "/#waitlist", permanent: false }];
+    // The old waitlist link, still in bios and posts: now straight to sign-up. Query strings (UTMs) carry over.
+    return [{ source: "/waitlist", destination: APP_URL, permanent: false }];
   },
   async rewrites() {
     // A post's Markdown mirror. `/blog/<slug>.md` would match `blog/[slug]` with "<slug>.md" as the slug and 404.

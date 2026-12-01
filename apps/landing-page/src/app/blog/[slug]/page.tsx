@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { cn } from "@adeli-chat/ui/lib/utils";
 
 import { PostCards, PostCta, splitAtSecondH2 } from "@/components/blog";
-import { HOVER_UNDERLINE, JoinWaitlist, SiteFooter, SiteHeader, TITLE_UNDERLINE } from "@/components/site-chrome";
+import { HOVER_UNDERLINE, StartFree, SiteFooter, SiteHeader, TITLE_UNDERLINE } from "@/components/site-chrome";
 import { authorPerson, authors, type Author } from "@/lib/blog/authors";
 import { POST_TYPE_LABELS } from "@/lib/blog/frontmatter";
 import { getAllPosts, getPost, relatedPosts } from "@/lib/blog/posts";
@@ -210,8 +210,8 @@ export default async function BlogPostPage({ params }: Props) {
 
         <section className="border-t px-4 py-16 text-center sm:px-6">
           <h2 className={cn("text-2xl font-semibold tracking-tight md:text-3xl", TITLE_UNDERLINE)}>Your next comment could be a lead</h2>
-          <p className="mt-3 text-base">Join the waitlist and be first in when we open. Free and open source.</p>
-          <div className="mt-7 flex justify-center"><JoinWaitlist /></div>
+          <p className="mt-3 text-base">Sign up in a minute with Google. Free and open source.</p>
+          <div className="mt-7 flex justify-center"><StartFree /></div>
         </section>
       </main>
 

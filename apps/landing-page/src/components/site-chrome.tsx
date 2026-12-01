@@ -5,12 +5,12 @@ import { ThemeToggle } from "@adeli-chat/ui/theme-toggle";
 
 import { ADELI_LINKS } from "@/lib/links";
 
-import { JoinWaitlist } from "./waitlist";
+import { StartFree } from "./start-free";
 
-export { JoinWaitlist };
+export { StartFree };
 
 /**
- * The header, footer and waitlist button every page shares: the homepage and
+ * The header, footer and "Start free" button every page shares: the homepage and
  * the blog. Header links point at homepage sections with `/#section`, so they
  * work from a blog post too and scroll in place on the homepage.
  */
@@ -37,7 +37,7 @@ export function SiteHeader() {
           {NAV_LINKS.map((link) => <Link key={link.href} href={link.href} className={HOVER_UNDERLINE}>{link.label}</Link>)}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <JoinWaitlist size="default" />
+          <StartFree size="default" />
         </div>
       </div>
     </header>

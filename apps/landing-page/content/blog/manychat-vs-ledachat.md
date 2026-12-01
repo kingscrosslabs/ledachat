@@ -112,4 +112,4 @@ There's no import, but each automation takes a couple of minutes:
 3. Pause the ManyChat version before you take the LedaChat one live, so nobody gets two DMs.
 4. Test by commenting from a second account.
 
-The hosted version of LedaChat is opening soon. [Join the waitlist](/#pricing) to be first in, or self-host it today. If you're still comparing, [6 Best ManyChat Alternatives](/blog/manychat-alternatives) covers the other options too.
+[Start free](https://app.ledachat.com) on the hosted version of LedaChat, or self-host it. If you're still comparing, [6 Best ManyChat Alternatives](/blog/manychat-alternatives) covers the other options too.

@@ -93,7 +93,7 @@ It covers keyword or any-comment triggers on one post, your next post or every p
 
 All you need is an Instagram professional account. There's no developer app or app review, because LedaChat runs on Instagram's official API through Adeli, a Meta Tech Provider. The Free plan runs 10 live automations with the MCP included. Pro is $25 a month for unlimited, and it's never priced by contacts. Self-hosting is free under the MIT license.
 
-The limits: it's Instagram only for now, and it does comment to DM and story replies, not ManyChat's full chatbot builder. The hosted version is opening soon. The [setup guide](/blog/manychat-mcp-claude) covers Claude, ChatGPT, Cursor and Claude Code.
+The limits: it's Instagram only for now, and it does comment to DM and story replies, not ManyChat's full chatbot builder. You can [start free](https://app.ledachat.com) on the hosted version. The [setup guide](/blog/manychat-mcp-claude) covers Claude, ChatGPT, Cursor and Claude Code.
 
 ## Which option should I pick?
 

@@ -2,7 +2,7 @@ import { FREE_LIVE_AUTOMATIONS, PRO_MONTHLY_DOLLARS } from "@adeli-chat/ui/billi
 
 import { faqs } from "@/components/landing-page";
 import { getAllPosts } from "@/lib/blog/posts";
-import { APP_URL, GITHUB_URL, WAITLIST_URL } from "@/lib/links";
+import { APP_URL, GITHUB_URL } from "@/lib/links";
 import { siteUrl } from "@/lib/site-url";
 
 /** /llms.txt (llmstxt.org): the landing page's own copy as plain Markdown for AI agents and answer engines. Built once at build time. */
@@ -17,7 +17,7 @@ function body(): string {
 
 > LedaChat is a free, open-source Instagram comment to DM tool with a built-in MCP, so you can set up automations by asking Claude, ChatGPT, Cursor or another AI agent.
 
-LedaChat is opening soon. Join the waitlist to be first in.
+LedaChat is open. Sign up free with Google at ${APP_URL}.
 
 ## What it does
 
@@ -63,7 +63,7 @@ ${posts}
 - [Source code on GitHub](${GITHUB_URL}): MIT licensed, with self-hosting instructions
 - [MCP setup guide](${siteUrl()}/docs/mcp): Claude, the Claude Code plugin, Codex, Cursor and other clients
 - [Blog](${siteUrl()}/blog): guides, with an RSS feed at ${siteUrl()}/blog/rss.xml
-- [Join the waitlist](${WAITLIST_URL})
+- [Start free](${APP_URL})
 `;
 }
 
