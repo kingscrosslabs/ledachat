@@ -104,6 +104,31 @@ describe("/mcp authentication", () => {
   });
 });
 
+describe("/mcp subscriptions", () => {
+  it("doesn't advertise list changes, so a subscriptions/listen stream closes at once instead of idling until the function times out", async () => {
+    const { token } = await createToken("user_1", { name: "test", readOnly: false, expiry: "never" });
+    expect((await connect(token)).getServerCapabilities()?.tools?.listChanged).toBe(false);
+
+    const response = await handleMcpRequest(new Request(MCP_URL, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2026-07-28", "mcp-method": "subscriptions/listen" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "subscriptions/listen",
+        params: {
+          notifications: { toolsListChanged: true },
+          _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": { name: "test", version: "1.0.0" } },
+        },
+      }),
+    }));
+    expect(response.status).toBe(200);
+    const body = await Promise.race([response.text(), new Promise<never>((_, reject) => setTimeout(() => reject(new Error("listen stream stayed open")), 2_000))]);
+    expect(body).toContain("notifications/subscriptions/acknowledged");
+    expect(body).toContain('"resultType":"complete"');
+  });
+});
+
 describe("/mcp tools", () => {
   it("lists every automation tool", async () => {
     const { token } = await createToken("user_1", { name: "test", readOnly: false, expiry: "never" });

@@ -243,7 +243,15 @@ export function createAdeliChatMcpServer(principal: McpPrincipal): McpServer {
   const { userId } = principal;
   const server = new McpServer(
     { name: MCP_SERVER_NAME, title: MCP_DISPLAY_NAME, version: "1.0.0" },
-    { instructions: INSTRUCTIONS.replaceAll("{appUrl}", appUrl()) },
+    {
+      instructions: INSTRUCTIONS.replaceAll("{appUrl}", appUrl()),
+      // The tool list never changes at runtime, and a stateless server on many
+      // instances couldn't announce it if it did. Advertising `listChanged`
+      // (the SDK's default) makes `subscriptions/listen` hold a keep-alive
+      // stream open until the 300s function timeout, billed the whole time.
+      // Without it the SDK acknowledges the subscription and closes at once.
+      capabilities: { tools: { listChanged: false } },
+    },
   );
 
   /** Runs a tool, turning problems the user can fix into tool errors Claude can read. */
