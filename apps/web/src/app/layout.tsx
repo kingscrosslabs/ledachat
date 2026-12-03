@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 
 import { GoogleTag } from "@adeli-chat/ui/analytics/google-tag";
@@ -30,6 +31,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </TooltipProvider>
         </ThemeProvider>
         <GoogleTag />
+        <Script id="crisp-chat" strategy="afterInteractive">
+          {`
+            window.$crisp = window.$crisp || [];
+            window.CRISP_WEBSITE_ID = "951efb92-3c16-405f-8dbf-cb7e31103fc0";
+            const script = document.createElement("script");
+            script.src = "https://client.crisp.chat/l.js";
+            script.async = true;
+            document.head.appendChild(script);
+          `}
+        </Script>
       </body>
     </html>
   );
