@@ -55,12 +55,12 @@ afterEach(() => {
 });
 
 describe("Message earlier comments", () => {
-  it("counts matching comments from the last 24 hours, once per person", async () => {
+  it("counts matching comments from the last 5 days, once per person", async () => {
     const adeli = fakeAdeli([commentsRoute([
       { id: "c1", authorId: "ig_ana" },
       { id: "c2", authorId: "ig_ana", body: "guide again" },
       { id: "c3", authorId: "ig_ben", body: "GUIDE" },
-      { id: "c4", authorId: "ig_old", hours: 30 },
+      { id: "c4", authorId: "ig_old", hours: 130 },
       { id: "c5", authorId: "ig_other", body: "nice post" },
       { id: "c6", authorId: "ig_self", isCreator: true },
       { id: "c7", authorId: null },
@@ -68,7 +68,7 @@ describe("Message earlier comments", () => {
 
     const preview = await previewEarlierComments(USER, automationId);
 
-    expect(preview).toMatchObject({ ok: true, count: 2, total: 2, complete: true, windowHours: 24, allowed: true });
+    expect(preview).toMatchObject({ ok: true, count: 2, total: 2, complete: true, windowHours: 120, allowed: true });
     expect(adeli.sent.find((item) => item.path === "/comments")?.query.get("postId")).toBe("media_1");
     expect(openingDms(adeli.sent)).toHaveLength(0);
   });

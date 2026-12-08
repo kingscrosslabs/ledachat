@@ -310,7 +310,7 @@ export async function previewEarlierComments(userId: string, id: string, { quick
 
 /**
  * Sends the flow to people who commented on the automation's post in the
- * last day, before it went live, up to `EARLIER_SEND_LIMIT` a time. Pro only
+ * last 5 days, before it went live, up to `EARLIER_SEND_LIMIT` a time. Pro only
  * (any plan on an install without billing). The sending runs after the
  * response (`schedule`); `count` is how many it will try. Each person still
  * gets the flow only once, so sending again is safe.
