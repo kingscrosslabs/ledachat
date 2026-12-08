@@ -10,8 +10,8 @@ import type { Automation } from "@adeli-chat/ui/automation/schemas";
 import { bindNextPosts, liveAutomations, startCommentRun, type CommentToRun } from "./handle";
 import { matchComment } from "./match";
 
-/** How far back Message earlier comments looks. Meta allows a private reply up to 7 days after a comment; we keep to a day. */
-export const EARLIER_WINDOW_HOURS = 24;
+/** How far back Message earlier comments looks. Meta allows a private reply up to 7 days after a comment; we keep to 5 days. */
+export const EARLIER_WINDOW_HOURS = 120;
 
 /** The most people one send messages, so it finishes within a request's time. Sending again picks up the rest. */
 export const EARLIER_SEND_LIMIT = 100;
@@ -26,7 +26,7 @@ export type EarlierComments = {
 };
 
 /**
- * The comments from the last day on a live automation's post that it would
+ * The comments from the last 5 days on a live automation's post that it would
  * have answered had it been live then. They match by the same rules as a live
  * comment, against every live automation, so a post's own automation still
  * wins over a Next post one. The account's own comments are left out, so

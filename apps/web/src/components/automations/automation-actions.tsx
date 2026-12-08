@@ -120,7 +120,7 @@ export function DeleteAutomationDialog({ automation, open, onOpenChange, onDelet
 
 /**
  * Message earlier comments, for a `preview` the editor already counted (only
- * when someone matches): who commented on the post in the last day and would
+ * when someone matches): who commented on the post in the last 5 days and would
  * have matched. Pro sends them the flow on confirm; Free is offered the upgrade.
  * `onSent` runs after a send starts, so the editor can count again.
  */
@@ -151,7 +151,7 @@ export function EarlierCommentsDialog({ automation, preview, open, onOpenChange,
           <AlertDialogDescription render={<div />}>
             <div className="space-y-2">
               <p>
-                {people(preview.total)} commented on this post in the last {preview.windowHours} hours, before {automation.name} went live, and {preview.total === 1 ? "matches" : "match"} it.
+                {people(preview.total)} commented on this post in the last {preview.windowHours % 24 === 0 ? `${preview.windowHours / 24} days` : `${preview.windowHours} hours`}, before {automation.name} went live, and {preview.total === 1 ? "matches" : "match"} it.
                 {preview.allowed ? " Send them this flow now, as if they had just commented?" : " Upgrade to Pro to send them this flow now, as if they had just commented."}
               </p>
               {preview.allowed && preview.total > preview.count ? <p>This sends to the first {preview.count}. Send again afterwards for the rest.</p> : null}

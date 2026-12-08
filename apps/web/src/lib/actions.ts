@@ -292,7 +292,7 @@ export async function retryRun(id: string, igUserId: string): Promise<ActionResu
   });
 }
 
-/** Sends the flow to people who commented on the post in the last day, before it went live. */
+/** Sends the flow to people who commented on the post in the last 5 days, before it went live. */
 export async function messageEarlierComments(id: string): Promise<ActionResult<service.EarlierPreview>> {
   return guard(async (userId) => {
     const result = await service.messageEarlierComments(userId, id);
