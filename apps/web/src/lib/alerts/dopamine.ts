@@ -17,13 +17,26 @@ import { describeUser } from "./people";
  * waiting on Slack, and a failure is logged, never retried.
  */
 
+type SignupDetails = { heardFrom?: string | null; searchedFor?: string | null; attribution?: SignupAttribution | null };
+
+/** The most of a pasted prompt an alert shows; the full text stays in `user_onboarding`. */
+const SEARCHED_FOR_LIMIT = 500;
+
+/** Escaped, cut to `SEARCHED_FOR_LIMIT` with an ellipsis, and quoted line by line. */
+function quote(text: string): string {
+  const cut = text.length > SEARCHED_FOR_LIMIT ? `${text.slice(0, SEARCHED_FOR_LIMIT).trimEnd()}…` : text;
+  return escapeSlack(cut).split("\n").map((line) => `>${line}`).join("\n");
+}
+
 /**
  * A new user finished the welcome screen (`completeOnboarding`): the name
  * they typed, how they heard about LedaChat, and where they came from (UTMs,
  * referring site, first landing page). Laid out like Adeli's sign-up posts.
  * Their own details only, never a lead's; the referrer is its domain only.
+ * `searchedFor` is the prompt they pasted for an AI source, quoted and cut to
+ * `SEARCHED_FOR_LIMIT` characters so one alert stays inside Slack's block limit.
  */
-export function signupMessage(user: { name: string; email: string }, { heardFrom, attribution }: { heardFrom?: string | null; attribution?: SignupAttribution | null } = {}): SlackMessage {
+export function signupMessage(user: { name: string; email: string }, { heardFrom, searchedFor, attribution }: SignupDetails = {}): SlackMessage {
   const name = escapeSlack(user.name || user.email);
   const utm = (["utm_source", "utm_medium", "utm_campaign"] as const).map((key) => attribution?.[key]).filter(Boolean).map((value) => escapeSlack(value!)).join(" / ");
   const extra = (["utm_term", "utm_content"] as const).map((key) => attribution?.[key] && `${key.slice(4)} ${escapeSlack(attribution[key]!)}`).filter(Boolean).join(", ");
@@ -33,6 +46,7 @@ export function signupMessage(user: { name: string; email: string }, { heardFrom
     blocks: [
       slackHeadline(`:tada: *New LedaChat signup: ${name}* (${escapeSlack(user.email)})`),
       ...slackFields([["Heard about us", heardFrom ? escapeSlack(heardFrom) : null]]),
+      ...(searchedFor ? [slackHeadline(`*Searched for*\n${quote(searchedFor)}`)] : []),
       ...slackContext([
         utm || extra ? `*UTM:* ${[utm, extra && `(${extra})`].filter(Boolean).join(" ")}` : null,
         referrer ? `*Referrer:* ${escapeSlack(referrer)}` : null,
@@ -42,7 +56,7 @@ export function signupMessage(user: { name: string; email: string }, { heardFrom
   };
 }
 
-export async function alertSignup(user: { id: string; name: string; email: string }, details: { heardFrom?: string | null; attribution?: SignupAttribution | null } = {}): Promise<void> {
+export async function alertSignup(user: { id: string; name: string; email: string }, details: SignupDetails = {}): Promise<void> {
   void notifySlack("signups", signupMessage(user, details));
 }
 

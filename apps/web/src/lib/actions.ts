@@ -99,6 +99,7 @@ export async function completeWelcome(_previous: WelcomeState, form: FormData): 
     lastName: field("lastName") ?? "",
     referralSource: field("referralSource") || undefined,
     referralSourceOther: field("referralSourceOther"),
+    referralPrompt: field("referralPrompt"),
   });
   if (!parsed.ok) return { errors: parsed.errors };
   // First-touch UTMs, referrer and landing page, kept by the sign-in page until now.

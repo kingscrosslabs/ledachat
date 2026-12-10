@@ -67,6 +67,21 @@ describe("#dopamine-hits alerts", () => {
     });
   });
 
+  it("quotes what they searched for under the source, escaped, and cuts a long prompt to 500 characters", () => {
+    const blocks = signupMessage({ name: "Ada", email: "ada@example.com" }, { heardFrom: "ChatGPT", searchedFor: "best <free> ManyChat\nalternative & more" }).blocks!;
+    expect(blocks[2]).toEqual({ type: "section", text: { type: "mrkdwn", text: "*Searched for*\n>best &lt;free&gt; ManyChat\n>alternative &amp; more" } });
+
+    const long = signupMessage({ name: "Ada", email: "ada@example.com" }, { heardFrom: "Claude", searchedFor: "a".repeat(600) }).blocks!;
+    expect(long[2]).toEqual({ type: "section", text: { type: "mrkdwn", text: `*Searched for*\n>${"a".repeat(500)}…` } });
+  });
+
+  it("has no Searched for block without a prompt", () => {
+    for (const searchedFor of [undefined, null, ""]) {
+      const message = signupMessage({ name: "Ada", email: "ada@example.com" }, { heardFrom: "Reddit", searchedFor });
+      expect(slackMessagePlainText(message)).not.toContain("Searched for");
+    }
+  });
+
   it("announces an automation going live, marks the first one, and never its DM text", async () => {
     vi.stubEnv("SLACK_SIGNUP_WEBHOOK_URL", SLACK);
     const posted = fakeSlack();
