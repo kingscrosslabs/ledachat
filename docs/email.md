@@ -27,6 +27,14 @@ Sign-up never waits on Loops: a failure is logged and never retried.
 
 Only a new account sends the event. Signing in to an existing account sends nothing.
 
+## Welcome screen answers
+
+When a new user finishes `/welcome` (`apps/web/src/lib/onboarding.ts`), `notifyLoopsOnboarded`
+sends an `onboarded` event with the `firstName` and `lastName` they typed and their
+`referralSource` (a slug from `apps/web/src/lib/onboarding-options.ts`), which updates the
+contact. The idempotency key is `ledachat-onboarded-<userId>`. No workflow listens for it yet.
+The welcome email still goes out at sign-up, without waiting for these answers.
+
 ## Deleting an account
 
 Settings > Delete account (`apps/web/src/lib/account.ts`) also deletes the user's Loops

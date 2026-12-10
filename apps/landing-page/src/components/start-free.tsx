@@ -6,12 +6,12 @@ import { useEffect } from "react";
 import { buttonVariants } from "@adeli-chat/ui/components/button";
 import { cn } from "@adeli-chat/ui/lib/utils";
 
-import { APP_URL } from "@/lib/links";
+import { SIGN_IN_URL } from "@/lib/links";
 
-/** Sends people straight to the app, where Google sign-in creates their account. */
+/** Sends people to the app's sign-in, where Google creates their account. `AttributionTracker` adds the visitor's UTMs. A signed-in visitor goes on to their automations. */
 export function StartFree({ size = "lg", variant = "default", className }: { size?: "default" | "lg"; variant?: "default" | "outline"; className?: string }) {
   return (
-    <a href={APP_URL} className={cn(buttonVariants({ size, variant }), className)}>
+    <a href={SIGN_IN_URL} className={cn(buttonVariants({ size, variant }), className)}>
       Start free <ArrowRight data-icon="inline-end" />
     </a>
   );
@@ -24,7 +24,7 @@ export function StartFree({ size = "lg", variant = "default", className }: { siz
  */
 export function WaitlistHashRedirect() {
   useEffect(() => {
-    if (window.location.hash === "#waitlist") window.location.replace(APP_URL);
+    if (window.location.hash === "#waitlist") window.location.replace(SIGN_IN_URL);
   }, []);
   return null;
 }

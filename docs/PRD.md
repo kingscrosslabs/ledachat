@@ -107,6 +107,7 @@ Consequences:
 
 ```
 /                       Redirect: /connect if no Instagram account, else /automations
+/welcome                First sign-in only: first name, last name, "How did you hear about LedaChat?" (?next= where to go after, default /connect)
 /connect                Connect Instagram on the user's own Adeli profile (/setup redirects here); ?via=mcp&start=instagram|facebook from an agent's link
 /connect/start/[code]   One-time link from the MCP connect_instagram tool: signs in, then opens /connect (D11)
 /automations            List + "Create automation" button
@@ -116,6 +117,8 @@ Consequences:
 /settings               Adeli status (server key, URL, your profile, check connection), connected account, reconnect, disconnect
 /api/webhooks/adeli/[userId]  Incoming events from Adeli (comments, button taps), one webhook per user
 ```
+
+Before onboarding, a new user's first sign-in shows one welcome screen (`/welcome`, `apps/web/src/lib/onboarding.ts`): first and last name (prefilled from Google) and how they heard about LedaChat (a dropdown; "Other" asks where). Every app and `/connect` page sends a user without answers there first. Not asked: users who signed up before it existed, the local user (login off), and the MCP consent and one-time connect link, so an agent's sign-in isn't interrupted (they see it the first time they open the app).
 
 Onboarding is a two-step checklist shown on `/connect`: **1. Instagram account · 2. First automation.** Each step shows done / current / next, so a new user always knows where they are.
 

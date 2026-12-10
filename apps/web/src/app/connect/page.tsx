@@ -20,9 +20,10 @@ export const dynamic = "force-dynamic";
  * `&start=instagram|facebook` starts that login on load.
  */
 export default async function ConnectPage({ searchParams }: { searchParams: Promise<{ via?: string; start?: string }> }) {
-  const user = await requireUserPage();
   // From an agent's one-time link (`/connect/start/<code>`): finish here, then go back to the agent.
   const { via, start } = await searchParams;
+  const query = new URLSearchParams({ ...(via ? { via } : {}), ...(start ? { start } : {}) }).toString();
+  const user = await requireUserPage(query ? `/connect?${query}` : "/connect");
   const agent = via === "mcp";
   const autoStart = start === "instagram" ? "instagram_login" : start === "facebook" ? "facebook_login" : null;
   const signedIn = authEnabled() ? <SignedInAs user={user} /> : null;

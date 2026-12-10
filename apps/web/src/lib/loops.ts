@@ -82,6 +82,33 @@ export function notifyLoopsSignup(user: { id: string; name: string; email: strin
   return sending;
 }
 
+/** Sent when a user finishes the welcome screen. Nothing listens for it yet; it puts the typed name and source on the contact. */
+export const ONBOARDED_EVENT = "onboarded";
+
+/**
+ * Updates the Loops contact with what the user typed on `/welcome`, after the
+ * response and never throwing. The welcome email already went out at sign-up.
+ */
+export function notifyLoopsOnboarded(user: { id: string; email: string }, answers: { firstName: string; lastName: string; referralSource: string }): Promise<void> {
+  if (!loopsApiKey()) return Promise.resolve();
+  const sending = sendLoopsEvent({
+    eventName: ONBOARDED_EVENT,
+    email: user.email,
+    userId: user.id,
+    contactProperties: answers,
+    idempotencyKey: `ledachat-onboarded-${user.id}`,
+  }).then(
+    () => undefined,
+    (error: unknown) => console.warn(`Couldn't send the Loops onboarded event: ${error instanceof Error ? error.message : String(error)}`),
+  );
+  try {
+    after(sending);
+  } catch {
+    // Outside a request (tests, background work): it finishes on its own.
+  }
+  return sending;
+}
+
 const LOOPS_DELETE_CONTACT_URL = "https://app.loops.so/api/v1/contacts/delete";
 
 /**

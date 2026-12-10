@@ -1,5 +1,6 @@
 import "server-only";
 
+import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -47,10 +48,18 @@ export async function requireUserId(): Promise<string> {
   return user.id;
 }
 
-/** For pages: sends signed-out visitors to `/sign-in`. */
-export async function requireUserPage(): Promise<CurrentUser> {
+/**
+ * For pages: sends signed-out visitors to `/sign-in`, and a new user to the
+ * welcome screen first (`/welcome`, `src/lib/onboarding.ts`), coming back to
+ * `next` afterwards. The local user (login off) is never asked.
+ */
+export async function requireUserPage(next?: string): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/sign-in");
+  if (authEnabled()) {
+    const [done] = await db().select({ userId: schema.userOnboarding.userId }).from(schema.userOnboarding).where(eq(schema.userOnboarding.userId, user.id)).limit(1);
+    if (!done) redirect(next ? `/welcome?next=${encodeURIComponent(next)}` : "/welcome");
+  }
   return user;
 }
 

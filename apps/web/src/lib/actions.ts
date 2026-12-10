@@ -2,7 +2,7 @@
 
 import { and, eq, inArray, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { deleteUserAccount } from "@/lib/account";
@@ -10,6 +10,7 @@ import { listInstagramAccounts } from "@/lib/adeli/instagram";
 import { renameLocalProfile as renameProfile } from "@/lib/adeli/profile";
 import { AdeliError } from "@/lib/adeli/types";
 import { trackWentLive } from "@/lib/analytics/automations";
+import { ATTRIBUTION_COOKIE, parseAttributionCookie } from "@/lib/attribution";
 import { listContactRuns, type ContactRun, type RunStage } from "@/lib/audience";
 import { track, type Source } from "@/lib/analytics/server";
 import { authEnabled, googleCredentials } from "@/lib/auth/config";
@@ -25,6 +26,7 @@ import { db, schema } from "@/lib/db";
 import { disconnectApp } from "@/lib/mcp/connections";
 import { submitConsent } from "@/lib/mcp/consent";
 import { createToken, revealToken, revokeToken, TOKEN_EXPIRY_OPTIONS, type TokenExpiry } from "@/lib/mcp/tokens";
+import { completeOnboarding, parseOnboarding, safeNext, type OnboardingErrors } from "@/lib/onboarding";
 import { ensureAdeliWebhook } from "@/lib/runtime/webhook-registration";
 
 /**
@@ -77,6 +79,35 @@ export async function signInWithGoogle(form?: FormData): Promise<void> {
   const result = await auth().api.signInSocial({ body, headers: await headers() });
   if (!result.url) throw new Error("Google sign-in didn't return a URL.");
   redirect(result.url);
+}
+
+export type WelcomeState = { errors: OnboardingErrors; message?: string };
+
+/**
+ * The welcome screen's "Continue": saves the signed-in user's name and how
+ * they heard about LedaChat, then goes on to `next` (`/connect` by default).
+ */
+export async function completeWelcome(_previous: WelcomeState, form: FormData): Promise<WelcomeState> {
+  const user = await getCurrentUser();
+  if (!user) return { errors: {}, message: "Your session ended. Sign in again." };
+  const field = (name: string) => {
+    const value = form.get(name);
+    return typeof value === "string" ? value : undefined;
+  };
+  const parsed = parseOnboarding({
+    firstName: field("firstName") ?? "",
+    lastName: field("lastName") ?? "",
+    referralSource: field("referralSource") || undefined,
+    referralSourceOther: field("referralSourceOther"),
+  });
+  if (!parsed.ok) return { errors: parsed.errors };
+  // First-touch UTMs, referrer and landing page, kept by the sign-in page until now.
+  const jar = await cookies();
+  const attribution = parseAttributionCookie(jar.get(ATTRIBUTION_COOKIE)?.value);
+  await completeOnboarding(user, parsed.value, { attribution });
+  jar.delete(ATTRIBUTION_COOKIE);
+  revalidatePath("/", "layout");
+  redirect(safeNext(field("next")));
 }
 
 export async function signOut(): Promise<void> {
