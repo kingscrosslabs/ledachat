@@ -14,7 +14,12 @@ import { authEnabled } from "@/lib/auth/config";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/sign-in" || pathname.startsWith("/connect/start/") || !authEnabled()) return NextResponse.next();
-  if (!getSessionCookie(request)) return NextResponse.redirect(new URL("/sign-in", request.url));
+  if (!getSessionCookie(request)) {
+    // Keep the query: a landing-page link's UTMs (`src/lib/attribution.ts`) must reach the sign-in page.
+    const signIn = new URL("/sign-in", request.url);
+    signIn.search = request.nextUrl.search;
+    return NextResponse.redirect(signIn);
+  }
   return NextResponse.next();
 }
 

@@ -1,5 +1,6 @@
 import { boolean, index, integer, jsonb, pgTable, text, timestamp, unique, uniqueIndex } from "drizzle-orm/pg-core";
 
+import type { SignupAttribution } from "../attribution";
 import type { CommentReply, EmailCapture, FinalDm, FollowGate, OpeningDm, Trigger } from "@adeli-chat/ui/automation/schemas";
 
 /**
@@ -316,6 +317,24 @@ export const userSettings = pgTable("user_settings", {
   /** "free" or "pro". Free sends "Powered by LedaChat" after the Final DM (`apps/web/src/lib/plan.ts`). There's no billing yet, so everyone is on free. */
   plan: text("plan", { enum: ["free", "pro"] }).notNull().default("free"),
   updatedAt: timestamps.updatedAt,
+});
+
+/**
+ * What a user told us on `/welcome`, the one screen after their first sign-in
+ * (`src/lib/onboarding.ts`). A row means they're done. Users who signed up
+ * before the screen existed got a row with no referral source.
+ */
+export const userOnboarding = pgTable("user_onboarding", {
+  userId: text("user_id").primaryKey().references(() => authUser.id, { onDelete: "cascade" }),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  /** A slug from `REFERRAL_SOURCES` (`src/lib/onboarding-options.ts`). Null only for backfilled rows. */
+  referralSource: text("referral_source"),
+  /** What they typed when the source is `other`. */
+  referralSourceOther: text("referral_source_other"),
+  /** First-touch UTMs, referrer and landing page from the sign-in cookie (`src/lib/attribution.ts`). Null without any. */
+  attribution: jsonb("attribution").$type<SignupAttribution>(),
+  completedAt: timestamp("completed_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 /** Instagram accounts chosen on `/connect`, per user. At most one per user is `connected`. */

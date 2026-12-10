@@ -5,17 +5,20 @@ import { goLive, saveAutomation } from "@/lib/automations/service";
 
 import { resetDatabase, seedAccount, seedLiveAutomation, seedUser } from "../../../test/db-helpers";
 
-import { alertSignup } from "./dopamine";
+import { slackMessagePlainText, type SlackMessage } from "@/lib/slack";
+
+import { alertSignup, signupMessage } from "./dopamine";
 
 const USER = "user_1";
 const SLACK = "https://hooks.slack.com/services/dopamine";
 let accountId: string;
 
+/** What each post shows: its blocks' text, one per line, or its plain text. */
 function fakeSlack(status = 200) {
   const posted: string[] = [];
   vi.stubGlobal("fetch", vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const request = input instanceof Request ? input : new Request(input, init);
-    posted.push((JSON.parse(await request.text()) as { text: string }).text);
+    posted.push(slackMessagePlainText(JSON.parse(await request.text()) as SlackMessage));
     return new Response("ok", { status });
   }));
   return posted;
@@ -43,6 +46,25 @@ describe("#dopamine-hits alerts", () => {
     const posted = fakeSlack();
     await alertSignup({ id: "u", name: "Ada <Lovelace>", email: "ada@example.com" });
     await vi.waitFor(() => expect(posted).toEqual([":tada: *New LedaChat signup: Ada &lt;Lovelace&gt;* (ada@example.com)"]));
+  });
+
+  it("lays out the sign-up like Adeli's: headline, a field for the source, context for where they came from", () => {
+    const message = signupMessage({ name: "Ada", email: "ada@example.com" }, {
+      heardFrom: "Other: <b>a podcast</b>",
+      attribution: { utm_source: "reddit", utm_medium: "social", utm_campaign: "launch", utm_content: "post_1", ref: "https://www.reddit.com/r/x?secret=1", landingPath: "/blog/manychat-alternative" },
+    });
+    expect(message).toEqual({
+      text: ":tada: New LedaChat signup: Ada",
+      blocks: [
+        { type: "section", text: { type: "mrkdwn", text: ":tada: *New LedaChat signup: Ada* (ada@example.com)" } },
+        { type: "section", fields: [{ type: "mrkdwn", text: "*Heard about us*\nOther: &lt;b&gt;a podcast&lt;/b&gt;" }] },
+        { type: "context", elements: [
+          { type: "mrkdwn", text: "*UTM:* reddit / social / launch (content post_1)" },
+          { type: "mrkdwn", text: "*Referrer:* reddit.com" },
+          { type: "mrkdwn", text: "*Landing page:* /blog/manychat-alternative" },
+        ] },
+      ],
+    });
   });
 
   it("announces an automation going live, marks the first one, and never its DM text", async () => {

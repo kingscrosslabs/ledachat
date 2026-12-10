@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 
 import { GoogleTag } from "@adeli-chat/ui/analytics/google-tag";
 
+import { AttributionTracker } from "@/components/attribution-tracker";
 import { siteUrl } from "@/lib/site-url";
 
 import "./globals.css";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </ThemeProvider>
         <GoogleTag />
+        <AttributionTracker />
       </body>
     </html>
   );

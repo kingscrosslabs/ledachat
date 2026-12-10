@@ -27,6 +27,7 @@ Automation events have `automation_id` and `source`: `app` (the UI) or `mcp` (an
 | --- | --- | --- |
 | `sign_in_started` | Browser, sign-in button | `for_mcp` |
 | `user_signed_up` | Server, first Google sign-in | `provider` |
+| `onboarding_completed` | Server, `/welcome` | `referral_source` (a slug from `apps/web/src/lib/onboarding-options.ts`), plus first-touch `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referrer_domain`, `landing_path` when known |
 | `instagram_connect_started` / `instagram_connect_failed` | Browser, `/connect` | `method` (`instagram_login`, `facebook_login`), `source` (`mcp` when opened from an agent's link, else `app`), `auto` on start (started on load from the link), plus `status` on failure |
 | `instagram_account_connected` | Server | `reconnected`, `source` (`mcp` from an agent's link, else `app`) |
 | `instagram_account_disconnected` | Server | |
@@ -72,3 +73,14 @@ The automation runtime (`src/lib/runtime/handle.ts`) records each run's steps on
 | `automation_step_failed` | `step` (`comment_reply`, `opening_dm`, `follow_gate`, `email_request`, `email_retry`, `final_dm`, `branding`), `error_code` |
 
 Webhook handling errors go to PostHog error tracking (`trackError`), with `adeli_event_type`.
+
+## Sign-up attribution (UTMs)
+
+First touch wins. The landing page saves the visitor's first page (`landing_path`), any `utm_*` and the external
+referrer in localStorage (`apps/landing-page/src/lib/attribution.ts`) and adds them to every link into the app,
+including "Start free" (which goes to `/sign-in`). A signed-out visitor sent to `/sign-in` keeps the query
+(`apps/web/src/proxy.ts`). The sign-in page keeps them in the `ledachat_attribution` cookie for 30 days, never
+overwriting one (`apps/web/src/lib/attribution.ts`). Finishing `/welcome` stores them in
+`user_onboarding.attribution`, adds them to `onboarding_completed`, sets `first_touch_*` person properties once,
+puts them in the #dopamine-hits sign-up message, and deletes the cookie. Only the referrer's domain goes to PostHog
+and Slack, never its full URL.

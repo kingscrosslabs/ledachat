@@ -4,7 +4,8 @@ import { and, count, eq, isNotNull, ne } from "drizzle-orm";
 
 import type { Source } from "@/lib/analytics/server";
 import { db, schema } from "@/lib/db";
-import { escapeSlack, notifySlack, slackWebhookUrl } from "@/lib/slack";
+import { referrerDomain, type SignupAttribution } from "@/lib/attribution";
+import { escapeSlack, notifySlack, slackContext, slackFields, slackHeadline, slackWebhookUrl, type SlackMessage } from "@/lib/slack";
 import type { Automation } from "@adeli-chat/ui/automation/schemas";
 
 import { describeUser } from "./people";
@@ -16,8 +17,33 @@ import { describeUser } from "./people";
  * waiting on Slack, and a failure is logged, never retried.
  */
 
-export async function alertSignup(user: { id: string; name: string; email: string }): Promise<void> {
-  void notifySlack("signups", `:tada: *New LedaChat signup: ${escapeSlack(user.name || user.email)}* (${escapeSlack(user.email)})`);
+/**
+ * A new user finished the welcome screen (`completeOnboarding`): the name
+ * they typed, how they heard about LedaChat, and where they came from (UTMs,
+ * referring site, first landing page). Laid out like Adeli's sign-up posts.
+ * Their own details only, never a lead's; the referrer is its domain only.
+ */
+export function signupMessage(user: { name: string; email: string }, { heardFrom, attribution }: { heardFrom?: string | null; attribution?: SignupAttribution | null } = {}): SlackMessage {
+  const name = escapeSlack(user.name || user.email);
+  const utm = (["utm_source", "utm_medium", "utm_campaign"] as const).map((key) => attribution?.[key]).filter(Boolean).map((value) => escapeSlack(value!)).join(" / ");
+  const extra = (["utm_term", "utm_content"] as const).map((key) => attribution?.[key] && `${key.slice(4)} ${escapeSlack(attribution[key]!)}`).filter(Boolean).join(", ");
+  const referrer = referrerDomain(attribution?.ref);
+  return {
+    text: `:tada: New LedaChat signup: ${name}`,
+    blocks: [
+      slackHeadline(`:tada: *New LedaChat signup: ${name}* (${escapeSlack(user.email)})`),
+      ...slackFields([["Heard about us", heardFrom ? escapeSlack(heardFrom) : null]]),
+      ...slackContext([
+        utm || extra ? `*UTM:* ${[utm, extra && `(${extra})`].filter(Boolean).join(" ")}` : null,
+        referrer ? `*Referrer:* ${escapeSlack(referrer)}` : null,
+        attribution?.landingPath ? `*Landing page:* ${escapeSlack(attribution.landingPath)}` : null,
+      ]),
+    ],
+  };
+}
+
+export async function alertSignup(user: { id: string; name: string; email: string }, details: { heardFrom?: string | null; attribution?: SignupAttribution | null } = {}): Promise<void> {
+  void notifySlack("signups", signupMessage(user, details));
 }
 
 const TYPE_NAMES: Record<Automation["type"], string> = { comment_to_dm: "Comment to DM", story_reply: "Story Reply" };

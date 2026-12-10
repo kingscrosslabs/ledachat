@@ -118,7 +118,7 @@ All optional, best-effort (sent after the response, never retried, never failing
 | Payment failed | same | `invoice.payment_failed` |
 | Cancelled, with the end date | same | The user cancels in the portal |
 | Ended | same | The subscription becomes `canceled` or `unpaid` |
-| New sign-up | `SLACK_SIGNUP_WEBHOOK_URL` (#dopamine-hits) | Better Auth's `user.create.after` hook |
+| New sign-up | `SLACK_SIGNUP_WEBHOOK_URL` (#dopamine-hits) | `completeOnboarding` (`/welcome`), with how they heard about LedaChat, UTMs, referrer and landing page |
 | Automation went live: user, handle, automation name, type, trigger, "via MCP", and "First automation!" | same | `goLive`, from draft or paused only |
 
 Alerts name the LedaChat user (name, email, Instagram handle). They never include a commenter's or lead's details, or DM text.

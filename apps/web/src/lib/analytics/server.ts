@@ -53,9 +53,10 @@ export function track(userId: string, event: string, properties: Properties = {}
   send((ph) => ph.captureImmediate({ distinctId: userId, event, properties }));
 }
 
-/** Sets person properties (email, name) on the user, for a new sign-up. */
-export function identifyUser(userId: string, properties: { email: string; name: string }) {
-  send((ph) => ph.identifyImmediate({ distinctId: userId, properties }));
+/** Sets person properties (email, name) on the user, plus `setOnce` ones that never change after (first-touch attribution). */
+export function identifyUser(userId: string, properties: { email: string; name: string }, setOnce: Record<string, string> = {}) {
+  const payload = Object.keys(setOnce).length ? { $set: properties, $set_once: setOnce } : properties;
+  send((ph) => ph.identifyImmediate({ distinctId: userId, properties: payload }));
 }
 
 /** Reports an unexpected error to PostHog error tracking, for `userId` when known. */

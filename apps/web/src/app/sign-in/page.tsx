@@ -1,6 +1,7 @@
 import { AlertTriangle } from "lucide-react";
 import { redirect } from "next/navigation";
 
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { PostHogReset } from "@/components/analytics/posthog-identify";
 import { Wordmark } from "@adeli-chat/ui/brand/wordmark";
 import { Button } from "@adeli-chat/ui/components/button";
@@ -28,6 +29,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   return (
     <main className="grid min-h-screen place-items-center bg-muted px-4 py-8">
       <PostHogReset />
+      <AttributionCapture />
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
         <Wordmark />
         <Card className="w-full">
