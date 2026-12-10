@@ -8,14 +8,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@adeli-chat/ui/compone
 import { Input } from "@adeli-chat/ui/components/input";
 import { Label } from "@adeli-chat/ui/components/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@adeli-chat/ui/components/select";
+import { Textarea } from "@adeli-chat/ui/components/textarea";
 import { completeWelcome, type WelcomeState } from "@/lib/actions";
-import { REFERRAL_SOURCES, type ReferralSource } from "@/lib/onboarding-options";
+import { isAiReferralSource, REFERRAL_SOURCES, type ReferralSource } from "@/lib/onboarding-options";
 
-/** The welcome screen's form: first name, last name, how they heard about LedaChat. */
+/** The welcome screen's form: first name, last name, how they heard about LedaChat, and for an AI assistant what they asked it. */
 export function WelcomeForm({ initial, next }: { initial: { firstName: string; lastName: string }; next: string }) {
   const [state, action, pending] = useActionState<WelcomeState, FormData>(completeWelcome, { errors: {} });
   // Controlled, so a refused submit (React resets forms after an action) keeps what they typed.
-  const [values, setValues] = useState({ ...initial, other: "" });
+  const [values, setValues] = useState({ ...initial, other: "", prompt: "" });
   const [source, setSource] = useState<ReferralSource | null>(null);
   const { errors } = state;
 
@@ -45,6 +46,11 @@ export function WelcomeForm({ initial, next }: { initial: { firstName: string; l
           {source === "other" ? (
             <Field id="referral-other" label="Where did you hear about us?" error={errors.referralSourceOther}>
               <Input id="referral-other" name="referralSourceOther" value={values.other} onChange={(event) => setValues({ ...values, other: event.target.value })} maxLength={200} autoFocus aria-invalid={Boolean(errors.referralSourceOther)} />
+            </Field>
+          ) : null}
+          {isAiReferralSource(source) ? (
+            <Field id="referral-prompt" label="What were you searching for?" error={errors.referralPrompt}>
+              <Textarea id="referral-prompt" name="referralPrompt" placeholder="Paste your prompt" value={values.prompt} onChange={(event) => setValues({ ...values, prompt: event.target.value })} maxLength={2000} rows={3} aria-invalid={Boolean(errors.referralPrompt)} />
             </Field>
           ) : null}
           {state.message ? <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive" role="alert">{state.message}</p> : null}

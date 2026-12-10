@@ -22,6 +22,16 @@ export const REFERRAL_SOURCES = [
 
 export type ReferralSource = (typeof REFERRAL_SOURCES)[number]["value"];
 
+/**
+ * The AI assistants in `REFERRAL_SOURCES`. Picking one asks "What were you
+ * searching for?". A new AI slug belongs in both lists.
+ */
+export const AI_REFERRAL_SOURCES = ["chatgpt", "claude", "perplexity", "gemini"] as const satisfies readonly ReferralSource[];
+
+export function isAiReferralSource(value: string | null | undefined): value is (typeof AI_REFERRAL_SOURCES)[number] {
+  return (AI_REFERRAL_SOURCES as readonly string[]).includes(value ?? "");
+}
+
 export const REFERRAL_SOURCE_VALUES = REFERRAL_SOURCES.map(({ value }) => value) as [ReferralSource, ...ReferralSource[]];
 
 export function referralSourceLabel(value: string | null, other?: string | null): string | null {

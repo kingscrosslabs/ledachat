@@ -1,0 +1,1 @@
+ALTER TABLE "user_onboarding" ADD COLUMN "referral_prompt" text;

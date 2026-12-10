@@ -118,7 +118,7 @@ Consequences:
 /api/webhooks/adeli/[userId]  Incoming events from Adeli (comments, button taps), one webhook per user
 ```
 
-Before onboarding, a new user's first sign-in shows one welcome screen (`/welcome`, `apps/web/src/lib/onboarding.ts`): first and last name (prefilled from Google) and how they heard about LedaChat (a dropdown; "Other" asks where). Every app and `/connect` page sends a user without answers there first. Not asked: users who signed up before it existed, the local user (login off), and the MCP consent and one-time connect link, so an agent's sign-in isn't interrupted (they see it the first time they open the app).
+Before onboarding, a new user's first sign-in shows one welcome screen (`/welcome`, `apps/web/src/lib/onboarding.ts`): first and last name (prefilled from Google) and how they heard about LedaChat (a dropdown; "Other" asks where). Picking an AI assistant (ChatGPT, Claude, Perplexity or Gemini) adds an optional "What were you searching for?" box for the prompt they used, saved in `user_onboarding.referral_prompt` and quoted in the #dopamine-hits sign-up alert (never sent to PostHog or Loops). Every app and `/connect` page sends a user without answers there first. Not asked: users who signed up before it existed, the local user (login off), and the MCP consent and one-time connect link, so an agent's sign-in isn't interrupted (they see it the first time they open the app).
 
 Onboarding is a two-step checklist shown on `/connect`: **1. Instagram account · 2. First automation.** Each step shows done / current / next, so a new user always knows where they are.
 

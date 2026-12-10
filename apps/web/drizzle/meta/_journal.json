@@ -120,6 +120,13 @@
       "when": 1796863120919,
       "tag": "0016_user_onboarding",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796923903111,
+      "tag": "0017_onboarding_referral_prompt",
+      "breakpoints": true
     }
   ]
 }
