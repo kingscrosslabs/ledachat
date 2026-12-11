@@ -4,7 +4,7 @@
  * Stripe keys, so nothing is limited; its branding follows LEDACHAT_BRANDING.
  */
 export const PLANS = {
-  free: { name: "Free", priceCents: 0, liveAutomations: 10, branding: true },
+  free: { name: "Free", priceCents: 0, liveAutomations: 3, branding: true },
   pro: { name: "Pro", priceCents: 2500, liveAutomations: null, branding: false },
 } as const;
 

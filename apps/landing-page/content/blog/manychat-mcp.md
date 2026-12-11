@@ -32,7 +32,7 @@ faqs:
       built in, and doesn't connect to your ManyChat account.
   - question: "Is LedaChat's MCP free?"
     answer: >-
-      Yes. MCP access is included on the Free plan, which runs 10 live
+      Yes. MCP access is included on the Free plan, which runs 3 live
       automations. Pro is $25 a month for unlimited automations, and the
       self-hosted version is free under the MIT license.
 relatedPages:
@@ -119,7 +119,7 @@ I moved off ManyChat after upgrading to Pro at $29 a month and then getting a bi
 
 | Plan | Price | What you get |
 | --- | --- | --- |
-| Free | $0 | 10 live automations and every feature, MCP included, with "Powered by LedaChat" after the last DM |
+| Free | $0 | 3 live automations and every feature, MCP included, with "Powered by LedaChat" after the last DM |
 | Pro | $25 a month | Unlimited automations, no branding, the same price whether 50 or 50,000 people comment |
 | Self-host | Free, MIT license | Unlimited automations on your own Vercel account |
 

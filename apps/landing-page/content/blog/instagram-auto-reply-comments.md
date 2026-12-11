@@ -46,7 +46,7 @@ tags:
   - auto dm
 cta:
   title: "Auto-reply to every comment"
-  body: "LedaChat replies to comments and DMs your link the moment someone comments your keyword. Free for 10 live automations, and Claude can set it up for you."
+  body: "LedaChat replies to comments and DMs your link the moment someone comments your keyword. Free for 3 live automations, and Claude can set it up for you."
 ---
 
 Every time I post a reel with a free guide, the comments fill up with GUIDE. Replying to each one by hand, then DMing each person the link, ate my evenings. An auto-reply does both the moment the comment lands, which is also when the person is most interested.
@@ -113,7 +113,7 @@ This one carries the link. You can add up to three link buttons, like the guide,
 
 ### 8. Go live
 
-Click **Go live**. LedaChat checks every field first, and that no other live automation on the same post uses the same keyword. On the Free plan you can have 10 live at once.
+Click **Go live**. LedaChat checks every field first, and that no other live automation on the same post uses the same keyword. On the Free plan you can have 3 live at once.
 
 ## Can my AI set this up for me?
 
@@ -139,4 +139,4 @@ The usual causes, in order:
 - **Another automation caught it first.** A post's own automation wins over an any-post one.
 - **The account isn't professional,** or the Instagram connection expired. Reconnect it.
 
-LedaChat is free for 10 live automations. [Start free](https://app.ledachat.com) and set up your first one in a few minutes. If you're moving over from ManyChat, [ManyChat vs LedaChat](/blog/manychat-vs-ledachat) covers what changes.
+LedaChat is free for 3 live automations. [Start free](https://app.ledachat.com) and set up your first one in a few minutes. If you're moving over from ManyChat, [ManyChat vs LedaChat](/blog/manychat-vs-ledachat) covers what changes.

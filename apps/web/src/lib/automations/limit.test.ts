@@ -36,17 +36,26 @@ afterEach(() => {
 });
 
 describe("the Free live automation limit", () => {
-  it("lets the 10th go live and refuses the 11th", async () => {
+  it("lets the 3rd go live and refuses the 4th", async () => {
     billingOn();
-    await seedLive(9);
-    expect(await goLive(USER, await seedDraft("tenth"))).toEqual({ ok: true });
-    const refused = await goLive(USER, await seedDraft("eleventh"));
-    expect(refused).toMatchObject({ ok: false, reason: "limit", limit: 10, upgradeUrl: "http://localhost:3030/settings#plan" });
+    await seedLive(2);
+    expect(await goLive(USER, await seedDraft("third"))).toEqual({ ok: true });
+    const refused = await goLive(USER, await seedDraft("fourth"));
+    expect(refused).toMatchObject({ ok: false, reason: "limit", limit: 3, upgradeUrl: "http://localhost:3030/settings#plan" });
+    expect(refused).toMatchObject({ message: expect.stringContaining("You have 3 live automations, and Free allows 3.") });
+  });
+
+  it("keeps a Free user over the limit live, but refuses another", async () => {
+    billingOn();
+    await seedLive(7);
+    const refused = await goLive(USER, await seedDraft("eighth"));
+    expect(refused).toMatchObject({ ok: false, reason: "limit", limit: 3, message: expect.stringContaining("You have 7 live automations, and Free allows 3. Upgrade to Pro for unlimited live automations, or pause 5 to put this one live.") });
+    expect(await db().select().from(schema.automations).where(eq(schema.automations.status, "live"))).toHaveLength(7);
   });
 
   it("never refuses going live again or saving an automation that's already live", async () => {
     billingOn();
-    await seedLive(10);
+    await seedLive(3);
     const [live] = await db().select().from(schema.automations).where(eq(schema.automations.status, "live")).limit(1);
     expect(await goLive(USER, live.id)).toEqual({ ok: true });
     expect(await saveAutomation(USER, live.id, { ...live, name: "Renamed" })).toEqual({ ok: true });
@@ -66,17 +75,17 @@ describe("the Free live automation limit", () => {
 
   it("lets exactly one of two concurrent Go Lives through at 9", async () => {
     billingOn();
-    await seedLive(9);
+    await seedLive(2);
     const [first, second] = await Promise.all([goLive(USER, await seedDraft("one")), goLive(USER, await seedDraft("two"))]);
     expect([first.ok, second.ok].sort()).toEqual([false, true]);
-    expect(await db().select().from(schema.automations).where(eq(schema.automations.status, "live"))).toHaveLength(10);
+    expect(await db().select().from(schema.automations).where(eq(schema.automations.status, "live"))).toHaveLength(3);
   });
 
   it("doesn't count another user's automations", async () => {
     billingOn();
     await seedUser("user_2");
     const [other] = await db().insert(schema.accounts).values({ userId: "user_2", adeliAccountId: "acc_2", adeliProfileId: "profile_2", igUserId: "ig_2", handle: "other", displayName: "Other" }).returning();
-    for (let index = 0; index < 10; index += 1) await seedLiveAutomation(other.id, { trigger: { ...defaultAutomationContent(0).trigger, mediaId: `other_${index}`, match: "keywords", keywords: [`other${index}`] } });
+    for (let index = 0; index < 3; index += 1) await seedLiveAutomation(other.id, { trigger: { ...defaultAutomationContent(0).trigger, mediaId: `other_${index}`, match: "keywords", keywords: [`other${index}`] } });
     expect(await goLive(USER, await seedDraft())).toEqual({ ok: true });
   });
 });
