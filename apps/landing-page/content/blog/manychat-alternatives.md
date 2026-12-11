@@ -7,7 +7,7 @@ publishedAt: 2026-11-19
 targetQuery: "manychat alternative"
 tldr: >-
   The best ManyChat alternatives for Instagram comment to DM are LedaChat
-  (open source, free and with an MCP: free forever if you self-host, 10 free
+  (open source, free and with an MCP: free forever if you self-host, 3 free
   live automations hosted, or $25 a month flat), LinkDM and CreatorFlow
   (priced by DMs sent), InstantDM (flat price with an hourly send cap), Inro
   (priced by contacts) and Chatfuel (a multichannel chatbot builder).
@@ -15,14 +15,14 @@ faqs:
   - question: "What is the cheapest ManyChat alternative for Instagram?"
     answer: >-
       LedaChat, because it's free forever if you self-host it, with no limit
-      on automations. Its hosted Free plan runs 10 live automations, LinkDM
+      on automations. Its hosted Free plan runs 3 live automations, LinkDM
       gives 1,000 DMs a month and CreatorFlow 500. For a big
       account, compare how each bill grows. A plan priced by contacts or DMs
       gets more expensive when a post goes viral, and a flat price doesn't.
   - question: "Is there a free ManyChat alternative?"
     answer: >-
       Yes. LedaChat is open source, so you can self-host it free forever with
-      unlimited automations. The hosted version also has a Free plan with 10
+      unlimited automations. The hosted version also has a Free plan with 3
       live automations and every feature. LinkDM, CreatorFlow and Inro have
       free tiers with monthly DM or contact caps.
   - question: "Can I move my ManyChat automations to another tool?"
@@ -49,7 +49,7 @@ tags:
   - comment to dm
 cta:
   title: "Open source, free and with an MCP"
-  body: "Self-host LedaChat free forever, or use the hosted version free for 10 live automations, then $25 a month flat. Your AI sets it up through the built-in MCP."
+  body: "Self-host LedaChat free forever, or use the hosted version free for 3 live automations, then $25 a month flat. Your AI sets it up through the built-in MCP."
 ---
 
 I ran my Instagram on ManyChat for a while. I upgraded to Pro at $29 a month, and then a bill for over $100 showed up, because ManyChat prices by active contacts. Every viral reel made my bill go viral too.
@@ -70,7 +70,7 @@ Prices below are from the vendors' pricing pages and recent reviews, checked in 
 
 | Tool | Free plan | Paid from | How the bill grows | Built-in MCP for AI |
 | --- | --- | --- | --- | --- |
-| 1. LedaChat | Free forever self-hosted, or 10 live automations hosted | $25/month | It doesn't. One flat price | Yes |
+| 1. LedaChat | Free forever self-hosted, or 3 live automations hosted | $25/month | It doesn't. One flat price | Yes |
 | 2. LinkDM | 1,000 DMs a month | About $19/month | By DMs sent | No |
 | 3. CreatorFlow | 500 DMs a month | About $15/month | By DMs sent | No |
 | 4. InstantDM | Yes, limited | About $12/month | Flat, with an hourly send cap | No |
@@ -85,7 +85,7 @@ LedaChat is an open-source comment to DM app for Instagram, with an MCP built in
 
 **Open source:** the code is MIT licensed. You can read it, host it on your own account and keep your data there.
 
-**Free:** two ways. Self-host it and it's free forever, with unlimited automations. Or use the hosted version, which is free for 10 live automations with every feature, and $25 a month for unlimited. Neither price moves with your reach, whether 50 or 50,000 people comment.
+**Free:** two ways. Self-host it and it's free forever, with unlimited automations. Or use the hosted version, which is free for 3 live automations with every feature, and $25 a month for unlimited. Neither price moves with your reach, whether 50 or 50,000 people comment.
 
 **With an MCP:** Claude, ChatGPT or Cursor can create, launch and pause automations from a chat, no clicking through a builder. The [setup guide](/blog/manychat-mcp-claude) shows how.
 

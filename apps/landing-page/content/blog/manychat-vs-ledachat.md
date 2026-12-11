@@ -8,13 +8,13 @@ targetQuery: "manychat vs ledachat"
 tldr: >-
   Pick ManyChat if you need a full chatbot builder across Instagram, Messenger
   and WhatsApp. Pick LedaChat if you mainly run Instagram comment to DM and
-  want a flat price: free for 10 live automations, then $25 a month no matter
+  want a flat price: free for 3 live automations, then $25 a month no matter
   how many people comment, with an MCP so Claude or ChatGPT can set it up.
   It's also open source, so you can self-host it free forever.
 faqs:
   - question: "Is LedaChat cheaper than ManyChat?"
     answer: >-
-      For comment to DM, almost always. LedaChat is free for 10 live
+      For comment to DM, almost always. LedaChat is free for 3 live
       automations and $25 a month for unlimited. ManyChat Pro starts at $39 a
       month and rises with your active contacts, so the gap grows every time a
       post does well.
@@ -46,7 +46,7 @@ tags:
   - instagram automation
 cta:
   title: "Switch your comment to DMs"
-  body: "LedaChat runs Instagram comment to DM at one flat price, with an MCP so your AI can rebuild your ManyChat automations for you. Free for 10 live automations."
+  body: "LedaChat runs Instagram comment to DM at one flat price, with an MCP so your AI can rebuild your ManyChat automations for you. Free for 3 live automations."
 ---
 
 I'm biased here: I used ManyChat, got a bill I didn't expect, and then we built LedaChat. So instead of telling you LedaChat wins, I'll show you where each one is the better pick. For most creators who only use comment to DM, it's LedaChat. For anyone running real chatbots across channels, it's still ManyChat.
@@ -55,7 +55,7 @@ I'm biased here: I used ManyChat, got a bill I didn't expect, and then we built 
 
 | | LedaChat | ManyChat |
 | --- | --- | --- |
-| Price | Free for 10 live automations, then $25 a month | Pro from $39 a month, or less billed yearly |
+| Price | Free for 3 live automations, then $25 a month | Pro from $39 a month, or less billed yearly |
 | Does the price rise with reach? | No. One flat price whether 50 or 50,000 people comment | Yes. It rises with your active contacts |
 | Runs on Meta's official APIs | Yes, through Adeli, an official Meta Tech Provider | Yes |
 | Comment to DM on Instagram | Yes | Yes |

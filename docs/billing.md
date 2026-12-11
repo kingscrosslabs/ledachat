@@ -7,7 +7,7 @@ How LedaChat's Stripe billing works. The design and its reasoning are in [`tmp/2
 | | Free | Pro |
 | --- | --- | --- |
 | Price | $0 | $25 a month, plus tax where it applies |
-| Live automations | 10 at once | Unlimited |
+| Live automations | 3 at once | Unlimited |
 | Branding | "Powered by LedaChat" is sent as its own message after the Final DM | None |
 | Message earlier comments | No | Yes |
 
@@ -93,11 +93,11 @@ Either log means the endpoint is broken: fix it rather than relying on the repai
 
 ## The live automation limit
 
-`goLive` (`apps/web/src/lib/automations/service.ts`) is the only code that puts an automation live, for both the app and MCP's `go_live`. When the automation wasn't live already, it counts the user's live automations under a per-user advisory lock (so two Go Lives at 9 can't both pass) and refuses at the plan's limit with `reason: "limit"` and `upgradeUrl` (`/settings#plan`). Saving or re-going-live an automation that's already live is never refused.
+`goLive` (`apps/web/src/lib/automations/service.ts`) is the only code that puts an automation live, for both the app and MCP's `go_live`. When the automation wasn't live already, it counts the user's live automations under a per-user advisory lock (so two Go Lives at 2 can't both pass) and refuses at the plan's limit with `reason: "limit"` and `upgradeUrl` (`/settings#plan`). Saving or re-going-live an automation that's already live is never refused.
 
 **Message earlier comments** sends only on Pro: `messageEarlierComments` in the same service refuses a Free user with `reason: "pro"` and `upgradeUrl`, for the app and MCP's `message_earlier_comments` alike. `previewEarlierComments` counts on every plan and says `allowed: false`, so Free users see who they would reach and get the upgrade offer. An install without billing allows it.
 
-When Pro ends, nothing is paused. Everything live stays live, and nothing more can go live until fewer than 10 are.
+When Pro ends, nothing is paused. Everything live stays live, and nothing more can go live until fewer than 3 are. The same goes for Free users who had more than 3 live when the limit dropped from 10 to 3 (2026-12-11): they keep them, and can put another live only after upgrading to Pro or pausing enough to get under 3.
 
 ## Branding
 
@@ -105,7 +105,7 @@ After a Free user's Final DM is sent, `sendFinalDm` (`apps/web/src/lib/runtime/h
 
 ## Settings
 
-The Plan card (`apps/web/src/components/settings/plan-card.tsx`, anchor `#plan`) shows Free (`n of 10 live automations`, **Upgrade to Pro**) or Pro (renewal or end date, **Manage billing**), plus alerts for a failed payment or an address Stripe Tax can't place. Upgrade is the `startCheckout` Server Action; Manage billing is `openBillingPortal`. Both take nothing from the browser.
+The Plan card (`apps/web/src/components/settings/plan-card.tsx`, anchor `#plan`) shows Free (`n of 3 live automations`, **Upgrade to Pro**) or Pro (renewal or end date, **Manage billing**), plus alerts for a failed payment or an address Stripe Tax can't place. Upgrade is the `startCheckout` Server Action; Manage billing is `openBillingPortal`. Both take nothing from the browser.
 
 ## Slack alerts
 

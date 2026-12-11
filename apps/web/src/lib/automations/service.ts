@@ -172,9 +172,10 @@ export function upgradeUrl() {
 
 /**
  * Saves `input` when given (the editor), then goes live. An automation that
- * wasn't live already counts toward the plan's live limit (Free: 10). The
- * count and the update run under a per-user lock, so two Go Lives at 9
- * can't both pass. Drafts, saves and live edits are never limited.
+ * wasn't live already counts toward the plan's live limit (Free: 3). The
+ * count and the update run under a per-user lock, so two Go Lives at 2
+ * can't both pass. Users already over the limit (it was 10) keep what's
+ * live, but can't put another live until they upgrade or get under it. Drafts, saves and live edits are never limited.
  */
 export async function goLive(userId: string, id: string, input?: unknown, source: Source = "app"): Promise<ActionResult> {
   const { account, automation } = await loadOwn(userId, id);
@@ -196,13 +197,14 @@ export async function goLive(userId: string, id: string, input?: unknown, source
       const [{ live }] = await tx.select({ live: count() }).from(schema.automations)
         .innerJoin(schema.accounts, eq(schema.automations.accountId, schema.accounts.id))
         .where(and(eq(schema.accounts.userId, userId), eq(schema.automations.status, "live"), ne(schema.automations.id, id)));
-      if (live >= limit) return true;
+      if (live >= limit) return live;
     }
     await tx.update(schema.automations).set({ name, trigger, commentReply, openingDm, emailCapture, followGate, finalDm, status: "live", liveAt: now, updatedAt: now }).where(eq(schema.automations.id, id));
-    return false;
+    return null;
   });
-  if (refused && limit !== null) {
-    return { ok: false, reason: "limit", limit, upgradeUrl: upgradeUrl(), message: `You have ${limit} live automations, the most on Free. Pause one, or upgrade to Pro for unlimited live automations.` };
+  if (refused !== null && limit !== null) {
+    const toPause = refused - limit + 1;
+    return { ok: false, reason: "limit", limit, upgradeUrl: upgradeUrl(), message: `You have ${refused} live automations, and Free allows ${limit}. Upgrade to Pro for unlimited live automations, or pause ${toPause === 1 ? "one" : toPause} to put this one live.` };
   }
   if (!wasLive) await alertWentLive(userId, { ...automation, ...content, trigger, status: "live" }, source);
   return { ok: true };

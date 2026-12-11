@@ -91,7 +91,7 @@ Of the five, this is the only one where your AI builds the automation and you do
 
 It covers keyword or any-comment triggers on one post, your next post or every post, plus story replies. Automations can post public replies with random variations, send DMs with a button and up to three links, ask for an email, check that someone follows you, and message each person once.
 
-All you need is an Instagram professional account. There's no developer app or app review, because LedaChat runs on Instagram's official API through Adeli, a Meta Tech Provider. The Free plan runs 10 live automations with the MCP included. Pro is $25 a month for unlimited, and it's never priced by contacts. Self-hosting is free under the MIT license.
+All you need is an Instagram professional account. There's no developer app or app review, because LedaChat runs on Instagram's official API through Adeli, a Meta Tech Provider. The Free plan runs 3 live automations with the MCP included. Pro is $25 a month for unlimited, and it's never priced by contacts. Self-hosting is free under the MIT license.
 
 The limits: it's Instagram only for now, and it does comment to DM and story replies, not ManyChat's full chatbot builder. You can [start free](https://app.ledachat.com) on the hosted version. The [setup guide](/blog/manychat-mcp-claude) covers Claude, ChatGPT, Cursor and Claude Code.
 
