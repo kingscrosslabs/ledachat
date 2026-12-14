@@ -19,6 +19,7 @@
     "lint": "yarn workspaces foreach -Apt --exclude adeli-chat run lint",
     "typecheck": "yarn workspaces foreach -Apt --exclude adeli-chat run typecheck",
     "test": "yarn workspaces foreach -Apt --exclude adeli-chat run test",
+    "check:self-host": "node scripts/check-self-host.mjs",
     "db:generate": "yarn workspace @adeli-chat/web db:generate",
     "db:migrate": "yarn workspace @adeli-chat/web db:migrate"
   },

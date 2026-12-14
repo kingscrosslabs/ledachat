@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
+      - name: Self-host check
+        run: yarn check:self-host
+
       - name: Typecheck
         run: yarn typecheck
 
