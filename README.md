@@ -126,6 +126,7 @@ Not on Vercel? It's a standard Next.js app: run `yarn workspace @adeli-chat/web 
 | Slack | `SLACK_BILLING_ALERT_WEBHOOK_URL`, `SLACK_SIGNUP_WEBHOOK_URL` | Alerts to the LedaChat team |
 | PostHog | `NEXT_PUBLIC_POSTHOG_*` | Product analytics |
 | Google Tag Manager | `GTM_ID` | Ad and marketing tags |
+| Crisp | `CRISP_WEBSITE_ID` | The support chat bubble |
 | Loops | `LOOPS_API_KEY` | Welcome email on sign-up. (Users connecting their own Klaviyo or Loops in Settings is separate and needs nothing from you.) |
 | Better Auth Infrastructure | `BETTER_AUTH_API_KEY` | A dashboard of users and sessions |
 | Self-run Adeli | `ADELI_API_BASE_URL` | Only if you run your own Adeli server. Empty means the hosted Adeli. |
@@ -154,9 +155,9 @@ Using the hosted ledachat.com instead? Install the Claude Code plugin with `/plu
 | `apps/landing-page` | The ledachat.com marketing site | `yarn dev:landing` (port 3031) |
 | `packages/ui` | Theme tokens and components both apps share | |
 
-`yarn typecheck`, `yarn lint`, `yarn test` and `yarn build` run in every workspace. Tests use a fake `fetch` and in-memory PGlite, so they need no keys. Read [docs/PRD.md](docs/PRD.md) before larger changes, and [docs/design.md](docs/design.md) for the design system.
+`yarn typecheck`, `yarn lint`, `yarn test`, `yarn check:self-host` and `yarn build` run in CI. Tests need no keys. Pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-Pull requests are welcome. Never commit an API key.
+Found a security problem? Don't open an issue: see [SECURITY.md](SECURITY.md).
 
 ## License
 
