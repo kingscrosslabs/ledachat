@@ -58,18 +58,8 @@ describe("parseOnboarding", () => {
     expect(valid({ referralSourceOther: "ignored" }).referralSourceOther).toBeNull();
   });
 
-  it("keeps the pasted prompt, trimmed, only for an AI source", () => {
-    expect(valid({ referralSource: "chatgpt", referralPrompt: "  a prompt  " }).referralPrompt).toBe("a prompt");
-    expect(valid({ referralSource: "reddit", referralPrompt: "a prompt" }).referralPrompt).toBeNull();
-    expect(valid({ referralSource: "claude", referralPrompt: "   " }).referralPrompt).toBeNull();
-    expect(valid({ referralSource: "gemini" }).referralPrompt).toBeNull();
-  });
-
-  it("refuses a prompt over 2,000 characters", () => {
-    expect(parseOnboarding({ firstName: "Ada", lastName: "L", referralSource: "perplexity", referralPrompt: "a".repeat(2001) })).toEqual({
-      ok: false,
-      errors: { referralPrompt: "Keep it under 2,000 characters" },
-    });
+  it("ignores a referralPrompt from a page loaded before the question was removed", () => {
+    expect(valid({ referralSource: "chatgpt", referralPrompt: "a prompt" })).not.toHaveProperty("referralPrompt");
   });
 
   it("refuses a source that isn't on the list", () => {
@@ -112,16 +102,6 @@ describe("completeOnboarding", () => {
       "*Referrer:* reddit.com",
       "*Landing page:* /blog/manychat-alternative",
     ].join("\n"));
-  });
-
-  it("stores the prompt they pasted and shows it in the Slack message", async () => {
-    vi.stubEnv("SLACK_SIGNUP_WEBHOOK_URL", SLACK);
-    const posted = fakeFetch();
-    await completeOnboarding(USER, valid({ referralSource: "chatgpt", referralPrompt: "open source ManyChat alternative\nfor Instagram" }));
-    const [row] = await db().select().from(schema.userOnboarding).where(eq(schema.userOnboarding.userId, USER.id));
-    expect(row.referralPrompt).toBe("open source ManyChat alternative\nfor Instagram");
-    await vi.waitFor(() => expect(posted).toHaveLength(1));
-    expect(posted[0].shown).toBe(":tada: *New LedaChat signup: Ada Lovelace* (user_1@example.com)\n*Heard about us*\nChatGPT\n*Searched for*\n>open source ManyChat alternative\n>for Instagram");
   });
 
   it("stores no attribution when there was none", async () => {

@@ -332,7 +332,7 @@ export const userOnboarding = pgTable("user_onboarding", {
   referralSource: text("referral_source"),
   /** What they typed when the source is `other`. */
   referralSourceOther: text("referral_source_other"),
-  /** What they pasted under "What were you searching for?". Only for an AI source; null otherwise and for everyone before it existed. */
+  /** What they pasted under "What were you searching for?", which /welcome asked AI-referred users from 2026-12-10 until 2026-12-15. Kept for those answers; nothing writes it now. */
   referralPrompt: text("referral_prompt"),
   /** First-touch UTMs, referrer and landing page from the sign-in cookie (`src/lib/attribution.ts`). Null without any. */
   attribution: jsonb("attribution").$type<SignupAttribution>(),
