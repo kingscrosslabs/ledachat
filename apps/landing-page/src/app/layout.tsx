@@ -12,7 +12,8 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const TITLE = "LedaChat: Free, Open-Source ManyChat Alternative for Instagram";
+/** The tab and search result title. 10 to 60 characters. */
+const TITLE = "LedaChat: Open-Source ManyChat Alternative for Instagram";
 /** The two lines Google shows under the title, and the share card text. 110 to 160 characters, only claims the page makes. */
 const DESCRIPTION =
   "Free, open-source ManyChat alternative for Instagram. Turn comments into DMs, and run your automations from Claude or ChatGPT with the built-in MCP.";
