@@ -1,6 +1,6 @@
 ---
 title: "Is there a ManyChat MCP? What to use instead"
-description: "ManyChat has no official MCP server, and its API can't create automations. Here's what a ManyChat MCP can really do, and a comment to DM app with one built in."
+description: "ManyChat has no official MCP server, and its API cannot create automations. Here is what a ManyChat MCP can do, and a comment to DM app with one built in."
 type: explainer
 author: mika
 publishedAt: 2026-11-18
