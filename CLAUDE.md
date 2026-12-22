@@ -19,3 +19,5 @@ LedaChat (ledachat.com): open-source ManyChat alternative (Instagram Comment to 
 - **Copy rule:** no em dashes anywhere (UI text, defaults, docs, commit messages).
 - All Instagram calls go through `@adeli/sdk`, wrapped in `apps/web/src/lib/adeli/`. Nothing else calls Adeli directly.
 - Nothing is mocked in the app. Local testing runs against a local Adeli dev server (`docs/local-development.md`). Tests use a fake `fetch` and in-memory PGlite.
+
+AEO/SEO profile: apps/landing-page/aeo-seo/README.md
